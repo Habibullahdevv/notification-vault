@@ -116,9 +116,9 @@
     </a>
     <div class="meta">Latest release · APK · Android 8.0 (API 26) or newer · <a href="https://github.com/Habibullahdevv/notification-vault/releases">all versions</a></div>
     <div class="badges">
-      <span class="badge">No internet permission</span>
       <span class="badge">No accounts</span>
       <span class="badge">Data stays on your phone</span>
+      <span class="badge">Network only for updates</span>
       <span class="badge">Free &amp; open source</span>
     </div>
   </section>
@@ -128,6 +128,9 @@
     <div class="card"><h3>Captures everything</h3><p>Saves notifications from every app that posts them: messaging, social, email, and more.</p></div>
     <div class="card"><h3>Keeps the original</h3><p>Updates and deletions in the source app never overwrite an earlier snapshot. Both versions stay.</p></div>
     <div class="card"><h3>Search &amp; filter</h3><p>Search message text, senders and app names, or filter by app.</p></div>
+    <div class="card"><h3>Mute noisy apps</h3><p>Stop saving notifications from apps you don't care about, like chatty system warnings.</p></div>
+    <div class="card"><h3>Multi-select delete</h3><p>Long-press a notification to select several, then delete them together.</p></div>
+    <div class="card"><h3>Updates itself</h3><p>The app notices new releases, downloads them, and hands them to Android's installer.</p></div>
     <div class="card"><h3>Export &amp; manage</h3><p>Copy a snapshot, export everything as JSON, delete one entry or clear the vault.</p></div>
   </div>
 
@@ -168,7 +171,8 @@
   </div>
 
   <h2>Updates</h2>
-  <p>Install a newer APK directly over the old one: saved notifications are kept, because updates share the same app identity and signing key. There is no auto-update; just download the latest release from this page when a new version is published. If you want automatic update checks, you can add this GitHub repository to <a href="https://obtainium.imranr.dev/">Obtainium</a>.</p>
+  <p>The app checks GitHub for new releases in the background (at most every few hours) and shows an <strong>Update available</strong> card when a newer version exists. Tap <strong>Update now</strong>: it downloads the APK and hands it to Android's installer. If Android asks, allow <em>installs from Notification Vault</em> first, then confirm the install prompt. Saved notifications are kept, because updates share the same app identity and signing key.</p>
+  <p>You can also install any newer APK from this page directly over the old one, or add this GitHub repository to <a href="https://obtainium.imranr.dev/">Obtainium</a> for automatic update checks.</p>
   <div class="note warn">
     Uninstalling the app deletes the local database. Export a JSON copy first if you need the archive.
   </div>

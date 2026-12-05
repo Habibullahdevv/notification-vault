@@ -43,8 +43,14 @@ interface NotificationDao {
     @Query("SELECT * FROM notification_records ORDER BY capturedAt DESC")
     suspend fun getAll(): List<NotificationRecord>
 
+    @Query("SELECT COUNT(*) FROM notification_records WHERE capturedAt >= :since")
+    fun observeCountSince(since: Long): Flow<Int>
+
     @Query("DELETE FROM notification_records WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM notification_records WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>)
 
     @Query("DELETE FROM notification_records")
     suspend fun deleteAll()

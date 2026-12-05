@@ -6,6 +6,7 @@ import android.service.notification.StatusBarNotification
 import androidx.core.app.NotificationCompat
 import com.habibullah.notificationvault.data.AppDatabase
 import com.habibullah.notificationvault.data.NotificationRecord
+import com.habibullah.notificationvault.util.MutedApps
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -52,6 +53,7 @@ class NotificationCaptureService : NotificationListenerService() {
     @Suppress("DEPRECATION")
     private fun buildRecord(sbn: StatusBarNotification): NotificationRecord? {
         if (sbn.packageName == packageName) return null
+        if (MutedApps.isMuted(applicationContext, sbn.packageName)) return null
 
         val notification = sbn.notification ?: return null
         val extras = notification.extras

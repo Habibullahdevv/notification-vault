@@ -20,12 +20,15 @@ remains in the vault.
   not overwrite the original saved copy.
 - Search across message text, sender/conversation names and app names.
 - Filter by app.
+- Long-press notifications to select several and delete them together.
+- Mute apps you do not want saved (for example chatty system warnings).
+- Alerts when a new version is available, with in-app download and install.
 - Open a detail view with the complete captured text.
 - Copy a snapshot.
 - Export everything as a readable JSON file through Android's file picker.
 - Delete one snapshot or clear the whole vault.
-- Stores everything in an app-private Room/SQLite database. The app has **no internet permission**
-  and does not upload anything.
+- Stores everything in an app-private Room/SQLite database. The only network use is checking
+  GitHub for a new release and downloading it when you ask; nothing is uploaded.
 
 ## Important limits
 
@@ -176,7 +179,7 @@ key, its content and its post time, so:
 
 - Database: app-private `notification_vault.db` (Room/SQLite).
 - Export: the location you choose in Android's document picker.
-- No network calls, no analytics, no cloud sync, no INTERNET permission.
+- Network: only update checks against the public GitHub releases API for this repository, and the APK download when you tap update. No analytics, no cloud sync, nothing uploaded.
 
 ## Project layout
 

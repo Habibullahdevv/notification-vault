@@ -50,6 +50,18 @@ object NotificationAccess {
         runCatching { context.startActivity(intent) }
     }
 
+    /** Lets the user allow installs from this app, needed for the in-app updater. */
+    fun openUnknownSourcesSettings(context: Context) {
+        runCatching {
+            context.startActivity(
+                Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:${context.packageName}")
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+
     fun requestRebind(context: Context) {
         runCatching {
             NotificationListenerService.requestRebind(
