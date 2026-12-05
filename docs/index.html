@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notification Vault — private notification archive for Android</title>
+<meta name="description" content="Notification Vault keeps a private, local copy of every notification on your Android phone, even after the sender deletes the message.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='54' fill='%230B1F33'/%3E%3Cpath fill='%23fff' d='M54 24c-9.94 0-18 8.06-18 18v12.5L29.5 64c-1 1.5.08 3.5 1.9 3.5h45.2c1.82 0 2.9-2 1.9-3.5L72 54.5V42c0-9.94-8.06-18-18-18z'/%3E%3Cpath fill='%23fff' d='M45 71c0 4.97 4.03 9 9 9s9-4.03 9-9H45z'/%3E%3Ccircle cx='54' cy='17' r='4' fill='%2365D6A6'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #121c2e;
+    --panel-2: #16233a;
+    --text: #e2e8f0;
+    --muted: #9aa7b8;
+    --accent: #65d6a6;
+    --accent-dark: #06281b;
+    --blue: #afc6ff;
+    --line: #263349;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 50% -200px, #17335c 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 22px 80px; }
+  header { display: flex; align-items: center; gap: 18px; margin-bottom: 34px; }
+  .logo { width: 76px; height: 76px; flex: none; filter: drop-shadow(0 10px 24px rgba(101,214,166,.25)); }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; line-height: 1.15; }
+  .tagline { color: var(--muted); margin: 4px 0 0; }
+  .hero {
+    background: linear-gradient(160deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 26px;
+  }
+  .hero p { margin: 0 0 22px; color: #c9d4e3; font-size: 1.05rem; }
+  .hero strong { color: #fff; }
+  .download {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--accent); color: var(--accent-dark);
+    font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; padding: 14px 24px; border-radius: 14px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 8px 24px rgba(101,214,166,.28);
+  }
+  .download:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(101,214,166,.38); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { margin-top: 14px; color: var(--muted); font-size: .86rem; }
+  .meta code { color: var(--blue); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badge { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
+  h2 { font-size: 1.18rem; margin: 38px 0 12px; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: .98rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+  ol.steps { margin: 0; padding-left: 1.3em; color: #c9d4e3; }
+  ol.steps li { margin: 8px 0; }
+  ol.steps li::marker { color: var(--accent); font-weight: 700; }
+  .note {
+    border-left: 3px solid var(--accent);
+    background: rgba(101,214,166,.06);
+    padding: 14px 18px; border-radius: 0 12px 12px 0;
+    color: #c9d4e3; font-size: .92rem; margin-top: 14px;
+  }
+  .warn { border-left-color: #ffb4ab; background: rgba(255,180,171,.06); }
+  a { color: var(--blue); }
+  footer { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 520px) {
+    .wrap { padding-top: 30px; }
+    header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    h1 { font-size: 1.6rem; }
+    .hero { padding: 22px; }
+    .download { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="logo" viewBox="0 0 108 108" aria-hidden="true">
+      <circle cx="54" cy="54" r="54" fill="#0B1F33"/>
+      <path fill="#fff" d="M54 24c-9.94 0-18 8.06-18 18v12.5L29.5 64c-1 1.5.08 3.5 1.9 3.5h45.2c1.82 0 2.9-2 1.9-3.5L72 54.5V42c0-9.94-8.06-18-18-18z"/>
+      <path fill="#fff" d="M45 71c0 4.97 4.03 9 9 9s9-4.03 9-9H45z"/>
+      <circle cx="54" cy="17" r="4" fill="#65D6A6"/>
+    </svg>
+    <div>
+      <h1>Notification Vault</h1>
+      <p class="tagline">A private, on-device archive of every notification on your Android phone.</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p>
+      <strong>Deleted doesn't mean gone.</strong> Notification Vault saves an immutable snapshot of
+      each notification the moment it arrives. If a sender deletes a WhatsApp message, or an app
+      clears its notification, your original saved copy stays in the vault.
+    </p>
+    <a class="download" href="https://github.com/Habibullahdevv/notification-vault/releases/latest/download/NotificationVault.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+      </svg>
+      Download the Android app
+    </a>
+    <div class="meta">Latest release · APK · Android 8.0 (API 26) or newer · <a href="https://github.com/Habibullahdevv/notification-vault/releases">all versions</a></div>
+    <div class="badges">
+      <span class="badge">No internet permission</span>
+      <span class="badge">No accounts</span>
+      <span class="badge">Data stays on your phone</span>
+      <span class="badge">Free &amp; open source</span>
+    </div>
+  </section>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Captures everything</h3><p>Saves notifications from every app that posts them: messaging, social, email, and more.</p></div>
+    <div class="card"><h3>Keeps the original</h3><p>Updates and deletions in the source app never overwrite an earlier snapshot. Both versions stay.</p></div>
+    <div class="card"><h3>Search &amp; filter</h3><p>Search message text, senders and app names, or filter by app.</p></div>
+    <div class="card"><h3>Export &amp; manage</h3><p>Copy a snapshot, export everything as JSON, delete one entry or clear the vault.</p></div>
+  </div>
+
+  <h2>Install</h2>
+  <ol class="steps">
+    <li>Tap <strong>Download the Android app</strong> above on your phone.</li>
+    <li>Open the downloaded <code>NotificationVault.apk</code>.</li>
+    <li>If Android asks, allow your browser or file manager to <em>install unknown apps</em>.</li>
+    <li>Tap <strong>Install</strong>, then open Notification Vault.</li>
+  </ol>
+
+  <h2>First-run setup</h2>
+  <ol class="steps">
+    <li>In the app, tap <strong>Open access settings</strong>.</li>
+    <li>Find <strong>Notification Vault</strong> in the list and enable it.</li>
+    <li>Return to the app: the status dot should read <strong>Listening in background</strong>.</li>
+    <li>Send yourself a test notification from another app; it appears in the vault within seconds.</li>
+  </ol>
+  <div class="note">
+    Android 13+: if the access toggle is greyed out, open <em>App info → ⋮ → Allow restricted settings</em> first.
+  </div>
+
+  <h2>Updates</h2>
+  <p>Install a newer APK directly over the old one: saved notifications are kept, because updates share the same app identity and signing key. There is no auto-update; just download the latest release from this page when a new version is published.</p>
+  <div class="note warn">
+    Uninstalling the app deletes the local database. Export a JSON copy first if you need the archive.
+  </div>
+
+  <h2>What it can't do</h2>
+  <div class="grid">
+    <div class="card"><h3>Recover the past</h3><p>Notifications are only captured after you grant access. Anything deleted earlier was never seen.</p></div>
+    <div class="card"><h3>Read hidden content</h3><p>It saves what the source app includes in the notification. It cannot decrypt end-to-end encryption or recover images, voice notes or view-once media.</p></div>
+    <div class="card"><h3>Run on iPhone</h3><p>iOS gives third-party apps no way to read other apps' notifications. Android only.</p></div>
+  </div>
+
+  <footer>
+    <span>Notification Vault · made for Android</span>
+    <a href="https://github.com/Habibullahdevv/notification-vault">Source code on GitHub</a>
+    <a href="https://github.com/Habibullahdevv/notification-vault/releases">Releases</a>
+  </footer>
+
+</div>
+</body>
+</html>
