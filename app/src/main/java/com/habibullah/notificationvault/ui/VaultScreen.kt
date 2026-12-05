@@ -39,11 +39,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -74,6 +76,8 @@ fun VaultScreen(
     onPackageSelected: (String?) -> Unit,
     onOpenRecord: (NotificationRecord) -> Unit,
     onOpenAccessSettings: () -> Unit,
+    onOpenAppInfo: () -> Unit,
+    onOpenBatterySettings: () -> Unit,
     onExport: () -> Unit,
     onClearAllRequest: () -> Unit
 ) {
@@ -165,7 +169,9 @@ fun VaultScreen(
             if (!hasAccess) {
                 PermissionCard(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    onOpenSettings = onOpenAccessSettings
+                    onOpenSettings = onOpenAccessSettings,
+                    onOpenAppInfo = onOpenAppInfo,
+                    onOpenBatterySettings = onOpenBatterySettings
                 )
             }
 
@@ -283,7 +289,9 @@ fun VaultScreen(
 @Composable
 private fun PermissionCard(
     modifier: Modifier = Modifier,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenAppInfo: () -> Unit,
+    onOpenBatterySettings: () -> Unit
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -314,16 +322,39 @@ private fun PermissionCard(
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onOpenSettings) {
-                Text("Open access settings")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onOpenSettings) {
+                    Text("Open access settings")
+                }
+                OutlinedButton(onClick = onOpenAppInfo) {
+                    Text("App info")
+                }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
-                text = "Android 13+: if the toggle is greyed out, open App info → ⋮ → " +
-                    "Allow restricted settings.",
+                text = "If the toggle is greyed out:\n" +
+                    "1. Tap it once and dismiss the denial message.\n" +
+                    "2. Open App info (button above) → ⋮ → Allow restricted settings.\n" +
+                    "3. Try the toggle again.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
             )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "If capture stops later, set battery usage to Unrestricted",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            TextButton(
+                onClick = onOpenBatterySettings,
+                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)
+            ) {
+                Text(
+                    text = "Open battery settings",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }

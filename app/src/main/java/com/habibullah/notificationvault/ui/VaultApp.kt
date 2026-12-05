@@ -89,6 +89,8 @@ fun VaultApp(viewModel: VaultViewModel = viewModel()) {
             onPackageSelected = viewModel::selectPackage,
             onOpenRecord = { selectedRecord = it },
             onOpenAccessSettings = { NotificationAccess.openSettings(context) },
+            onOpenAppInfo = { NotificationAccess.openAppInfo(context) },
+            onOpenBatterySettings = { NotificationAccess.openBatterySettings(context) },
             onExport = {
                 exportLauncher.launch(exportFileName())
             },

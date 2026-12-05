@@ -146,12 +146,29 @@
     <li>Return to the app: the status dot should read <strong>Listening in background</strong>.</li>
     <li>Send yourself a test notification from another app; it appears in the vault within seconds.</li>
   </ol>
-  <div class="note">
-    Android 13+: if the access toggle is greyed out, open <em>App info → ⋮ → Allow restricted settings</em> first.
+
+  <h2>Troubleshooting</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>“This type of file may harm your device”</h3>
+      <p>That is the browser's standard warning for <em>every</em> APK downloaded outside an app store. Tap <strong>Download anyway</strong>. Only install the file from this page.</p>
+    </div>
+    <div class="card">
+      <h3>Play Protect blocks the install</h3>
+      <p>Tap <strong>More details</strong> → <strong>Install anyway</strong> and confirm with your PIN or fingerprint. The warning appears because the app is new and not distributed by Google Play, not because it was found harmful. Keep Play Protect on.</p>
+    </div>
+    <div class="card">
+      <h3>Notification access is greyed out</h3>
+      <p>Android 13+ blocks sensitive access for apps installed outside a store. Tap the greyed toggle once and dismiss the message, then open <strong>App info → ⋮ → Allow restricted settings</strong>, and try the toggle again. The app has an <strong>App info</strong> button for this.</p>
+    </div>
+    <div class="card">
+      <h3>Capture stops after a while</h3>
+      <p>Some phone makers kill background services. Set Notification Vault's battery usage to <strong>Unrestricted</strong>, allow <strong>Autostart</strong> on Xiaomi/Redmi/Oppo/Vivo, and avoid “force stop”.</p>
+    </div>
   </div>
 
   <h2>Updates</h2>
-  <p>Install a newer APK directly over the old one: saved notifications are kept, because updates share the same app identity and signing key. There is no auto-update; just download the latest release from this page when a new version is published.</p>
+  <p>Install a newer APK directly over the old one: saved notifications are kept, because updates share the same app identity and signing key. There is no auto-update; just download the latest release from this page when a new version is published. If you want automatic update checks, you can add this GitHub repository to <a href="https://obtainium.imranr.dev/">Obtainium</a>.</p>
   <div class="note warn">
     Uninstalling the app deletes the local database. Export a JSON copy first if you need the archive.
   </div>

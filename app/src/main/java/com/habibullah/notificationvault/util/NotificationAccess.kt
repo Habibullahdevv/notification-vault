@@ -3,6 +3,7 @@ package com.habibullah.notificationvault.util
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import androidx.core.app.NotificationManagerCompat
@@ -27,6 +28,26 @@ object NotificationAccess {
                 )
             }
         }
+    }
+
+    /**
+     * Opens this app's system App info page. On Android 13+ the "Allow restricted settings"
+     * item in the overflow menu lives here, and it is what unlocks the notification-access
+     * toggle for apps installed from outside an app store.
+     */
+    fun openAppInfo(context: Context) {
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", context.packageName, null)
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { context.startActivity(intent) }
+    }
+
+    /** Opens battery-optimization settings so aggressive OEM firmware does not kill the listener. */
+    fun openBatterySettings(context: Context) {
+        val intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { context.startActivity(intent) }
     }
 
     fun requestRebind(context: Context) {

@@ -140,10 +140,18 @@ Users install the new APK over the old app and keep all saved notifications.
 For apps installed from outside the Play Store, Android may block special access until you allow
 restricted settings:
 
-1. Android Settings → Apps → Notification Vault.
-2. Open the three-dot menu.
-3. Tap **Allow restricted settings**.
-4. Return to Notification Access and enable the toggle.
+1. In Notification Vault, tap **Open access settings** and try to enable the toggle once; dismiss
+   the "app was denied access" message.
+2. Return to the app and tap **App info** (or Android Settings → Apps → Notification Vault).
+3. Open the three-dot menu.
+4. Tap **Allow restricted settings**.
+5. Return to Notification Access and enable the toggle.
+
+### If the browser or Play Protect warns during install
+
+- The browser's "this type of file may harm your device" is the standard warning for every APK.
+- In Play Protect's prompt, tap **More details → Install anyway** and confirm. The app is not
+  distributed through Google Play, so Google has no reputation data for it. Keep Play Protect on.
 
 ### If capture stops on a Xiaomi/Redmi/Oppo/Vivo/Samsung phone
 
